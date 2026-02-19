@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification Tracker — KodNest Premium</title>
+  <link rel="stylesheet" href="design-system/index.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="jobtrc-layout">
+  <header class="jobtrc-nav">
+    <a href="#/" class="jobtrc-nav__brand">Job Notification Tracker</a>
+    <nav id="jobtrc-nav-links" class="jobtrc-nav__links" aria-label="Main">
+      <a href="#/dashboard" class="jobtrc-nav__link">Dashboard</a>
+      <a href="#/saved" class="jobtrc-nav__link">Saved</a>
+      <a href="#/digest" class="jobtrc-nav__link">Digest</a>
+      <a href="#/settings" class="jobtrc-nav__link">Settings</a>
+      <a href="#/proof" class="jobtrc-nav__link">Proof</a>
+    </nav>
+    <button type="button" id="jobtrc-nav-toggle" class="jobtrc-nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="jobtrc-nav-links">
+      <span class="jobtrc-nav__toggle-icon"></span>
+    </button>
+  </header>
+
+  <main class="jobtrc-main">
+    <!-- Landing -->
+    <section id="page-home" data-jobtrc-page class="jobtrc-page jobtrc-page--landing">
+      <div class="jobtrc-hero">
+        <h1 class="jobtrc-hero__headline">Stop Missing The Right Jobs.</h1>
+        <p class="jobtrc-hero__subtext">Precision-matched job discovery delivered daily at 9AM.</p>
+        <a href="#/settings" class="kn-btn kn-btn--primary jobtrc-hero__cta">Start Tracking</a>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="page-dashboard" data-jobtrc-page class="jobtrc-page">
+      <h1 class="jobtrc-page__headline">Dashboard</h1>
+
+      <!-- Preferences banner -->
+      <div id="jobtrc-preferences-banner" class="jobtrc-banner jobtrc-banner--info" aria-live="polite"></div>
+      
+      <!-- Filter Bar -->
+      <div class="jobtrc-filters kn-card">
+        <div class="jobtrc-filters__row">
+          <div class="jobtrc-filters__field">
+            <input type="text" id="filter-keyword" class="kn-input" placeholder="Search jobs or companies...">
+          </div>
+        </div>
+        <div class="jobtrc-filters__row">
+          <div class="jobtrc-filters__field">
+            <select id="filter-location" class="kn-input">
+              <option value="">All Locations</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Pune">Pune</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Noida">Noida</option>
+            </select>
+          </div>
+          <div class="jobtrc-filters__field">
+            <select id="filter-mode" class="kn-input">
+              <option value="">All Modes</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Onsite">Onsite</option>
+            </select>
+          </div>
+          <div class="jobtrc-filters__field">
+            <select id="filter-experience" class="kn-input">
+              <option value="">All Experience</option>
+              <option value="Fresher">Fresher</option>
+              <option value="0-1">0-1 years</option>
+              <option value="1-3">1-3 years</option>
+              <option value="3-5">3-5 years</option>
+            </select>
+          </div>
+          <div class="jobtrc-filters__field">
+            <select id="filter-source" class="kn-input">
+              <option value="">All Sources</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Naukri">Naukri</option>
+              <option value="Indeed">Indeed</option>
+            </select>
+          </div>
+          <div class="jobtrc-filters__field">
+            <select id="filter-sort" class="kn-input">
+              <option value="latest">Latest First</option>
+              <option value="match">Match Score</option>
+              <option value="salary">Salary (High to Low)</option>
+            </select>
+          </div>
+        </div>
+        <div class="jobtrc-filters__row">
+          <label class="jobtrc-filters__toggle">
+            <input type="checkbox" id="filter-only-matches">
+            <span>Show only jobs above my threshold</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Jobs Container -->
+      <div id="jobtrc-dashboard-jobs" class="jobtrc-jobs-grid"></div>
+    </section>
+
+    <!-- Saved -->
+    <section id="page-saved" data-jobtrc-page class="jobtrc-page">
+      <h1 class="jobtrc-page__headline">Saved</h1>
+      <div id="jobtrc-saved-jobs" class="jobtrc-jobs-grid"></div>
+    </section>
+
+    <!-- Digest -->
+    <section id="page-digest" data-jobtrc-page class="jobtrc-page">
+      <h1 class="jobtrc-page__headline">Digest</h1>
+      <div class="jobtrc-empty kn-empty">
+        <p class="kn-empty__text jobtrc-empty__message">Your daily digest will appear here once configured.</p>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="page-settings" data-jobtrc-page class="jobtrc-page">
+      <h1 class="jobtrc-page__headline">Settings</h1>
+      <p class="jobtrc-page__subtext">Set your preferences to get matched jobs.</p>
+      <div class="jobtrc-settings kn-card">
+        <div class="jobtrc-settings__field">
+          <label class="jobtrc-settings__label" for="jobtrc-role">Role keywords</label>
+          <input type="text" id="jobtrc-role" class="kn-input" placeholder="e.g. Frontend, React, Product Manager">
+        </div>
+        <div class="jobtrc-settings__field">
+          <label class="jobtrc-settings__label" for="jobtrc-locations">Preferred locations</label>
+          <select id="jobtrc-locations" class="kn-input" multiple size="5">
+            <option value="Bangalore">Bangalore</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Noida">Noida</option>
+          </select>
+        </div>
+        <div class="jobtrc-settings__field">
+          <span class="jobtrc-settings__label">Preferred mode</span>
+          <div class="jobtrc-settings__modes">
+            <label class="jobtrc-settings__checkbox">
+              <input type="checkbox" id="jobtrc-mode-remote" value="Remote">
+              <span>Remote</span>
+            </label>
+            <label class="jobtrc-settings__checkbox">
+              <input type="checkbox" id="jobtrc-mode-hybrid" value="Hybrid">
+              <span>Hybrid</span>
+            </label>
+            <label class="jobtrc-settings__checkbox">
+              <input type="checkbox" id="jobtrc-mode-onsite" value="Onsite">
+              <span>Onsite</span>
+            </label>
+          </div>
+        </div>
+        <div class="jobtrc-settings__field">
+          <label class="jobtrc-settings__label" for="jobtrc-experience">Experience level</label>
+          <select id="jobtrc-experience" class="kn-input">
+            <option value="">Select level</option>
+            <option value="Fresher">Fresher</option>
+            <option value="0-1">0-1 years</option>
+            <option value="1-3">1-3 years</option>
+            <option value="3-5">3-5 years</option>
+          </select>
+        </div>
+        <div class="jobtrc-settings__field">
+          <label class="jobtrc-settings__label" for="jobtrc-skills">Skills</label>
+          <input type="text" id="jobtrc-skills" class="kn-input" placeholder="e.g. React, Java, SQL">
+        </div>
+        <div class="jobtrc-settings__field">
+          <label class="jobtrc-settings__label" for="jobtrc-min-score">
+            Minimum match score
+            <span id="jobtrc-min-score-value" class="jobtrc-settings__hint">(40)</span>
+          </label>
+          <input
+            type="range"
+            id="jobtrc-min-score"
+            min="0"
+            max="100"
+            step="5"
+            value="40"
+          >
+        </div>
+        <div class="jobtrc-settings__footer">
+          <button type="button" id="jobtrc-save-preferences" class="kn-btn kn-btn--primary">
+            Save preferences
+          </button>
+          <span id="jobtrc-save-status" class="jobtrc-settings__status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section id="page-proof" data-jobtrc-page class="jobtrc-page">
+      <h1 class="jobtrc-page__headline">Proof</h1>
+      <p class="jobtrc-page__subtext">Placeholder for artifact collection.</p>
+      <div class="jobtrc-empty kn-empty">
+        <p class="kn-empty__text jobtrc-empty__message">Proof artifacts will be collected here.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Job Detail Modal -->
+  <div id="jobtrc-modal" class="jobtrc-modal"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/**
+ * KodNest Premium Build System — Font Loading
+ * Serif: headings. Sans: body. Load first so tokens apply correctly.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap");

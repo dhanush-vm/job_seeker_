@@ -1,0 +1,49 @@
+/**
+ * KodNest Premium Build System — Design Tokens
+ * Use these variables only. No arbitrary values in components.
+ */
+
+:root {
+  /* ——— Color (max 4 in use) ——— */
+  --kn-background: #F7F6F3;
+  --kn-text: #111111;
+  --kn-text-muted: #4A4A4A;
+  --kn-accent: #8B0000;
+  --kn-success: #2D5A3D;
+  --kn-warning: #8B6914;
+
+  /* Borders (derived from text, not a 5th color) */
+  --kn-border: #DAD9D6;
+  --kn-border-focus: #8B0000;
+
+  /* ——— Typography ——— */
+  --kn-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --kn-font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --kn-headline-size: 2rem;
+  --kn-headline-size-lg: 2.5rem;
+  --kn-headline-line: 1.25;
+  --kn-headline-spacing: 0.02em;
+
+  --kn-body-size: 1rem;
+  --kn-body-size-lg: 1.125rem;
+  --kn-body-line: 1.65;
+  --kn-body-measure: 720px;
+
+  --kn-subtext-size: 0.9375rem;
+  --kn-caption-size: 0.875rem;
+
+  /* ——— Spacing (only this scale) ——— */
+  --kn-space-1: 8px;
+  --kn-space-2: 16px;
+  --kn-space-3: 24px;
+  --kn-space-4: 40px;
+  --kn-space-5: 64px;
+
+  /* ——— Components ——— */
+  --kn-radius: 6px;
+  --kn-transition: 180ms ease-in-out;
+  --kn-input-height: 44px;
+  --kn-topbar-height: 56px;
+  --kn-footer-height: 72px;
+}
